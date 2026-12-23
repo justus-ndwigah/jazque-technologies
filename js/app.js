@@ -1,0 +1,33 @@
+const UNS=id=>`https://images.unsplash.com/${id}?auto=format&amp;fit=crop&amp;w=1200&amp;q=85`;
+const image=id=>/^assets\//.test(id)?`<img loading="lazy" decoding="async" alt="" src="${id}">`:`<img loading="lazy" decoding="async" alt="" src="assets/images/${id}.jpg" data-fb="${UNS(id)}">`;
+const $=s=>document.querySelector(s),fmt=n=>"KES "+n.toLocaleString("en-KE");
+const pc=(p,add)=>`<div class="card"><div class="ph">${image(IMAGES.service[p.id-1],p.n+" representative image — replace with your own screenshot")}</div><h3>${p.n}</h3><p>${p.d}</p><div class="row"><span class="price">From ${fmt(p.p)}</span><button class="btn sm" data-a="${p.id}">Request package</button></div></div>`;
+$("#hp").innerHTML=PRODUCTS.slice(0,4).map(pc).join("");$("#pr").innerHTML=PRODUCTS.map(pc).join("");
+$("#ky").innerHTML=KEY.map((k,i)=>`<div><div class="num">0${i+1}</div><h3>${k}</h3><p class="sub">${["We begin with the problem, the people using the solution and the outcome that matters.","Thoughtful access, reliable tooling and responsible data practices guide our delivery.","Solutions can be deployed to fit modern, connected ways of working.","Clear foundations make it easier to add features and serve more users over time."][i]}</p><div class="ph">${image(IMAGES.key[i],k+" technology visual — replaceable image link")}</div></div>`).join("");
+$("#wk").innerHTML=WORK.map((w,i)=>`<div class="card"><div class="ph">${image(IMAGES.work[i],w[0]+" project visual")}</div><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join("");
+const ICONS={website:['Website','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],linkedin:['LinkedIn','<path class="f" d="M4 9h4v11H4zM6 4a2 2 0 110 4 2 2 0 010-4zM10 9h4v1.5c.7-1 2-1.8 3.5-1.8 3 0 3.5 2 3.5 4.5V20h-4v-6c0-1.3-.3-2.2-1.6-2.2S14 12.7 14 14v6h-4z"/>'],x:['X','<path d="M4 4h4l12 16h-4zM20 4l-6.5 7M4 20l6.5-7"/>']};
+const DEF={website:"#home",linkedin:"https://www.linkedin.com/",x:"https://x.com/"};
+const okUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(u);
+$("#tm").innerHTML=TEAM.map(m=>`<div class="card"><div class="ph">${image(m.photo,m.name+" team portrait — replace with Jazque team photo")}</div><h3>${m.name}</h3><div class="role">${m.role}</div><p>${m.bio}</p><div class="soc">${Object.entries(ICONS).map(([k,[l,s]])=>{const u=m.links[k],svg=`<svg viewBox="0 0 24 24" aria-hidden="true">${s.replace('class="f" ','')}</svg>`.replace('<svg viewBox','<svg'+(s.includes('class="f"')?' class="f"':'')+' viewBox');const w=okUrl(u)?u:DEF[k];return w[0]=="#"?`<a href="${w}" aria-label="${l}">${svg}</a>`:`<a href="${w}" target="_blank" rel="noopener noreferrer" aria-label="${m.name} on ${l}">${svg}</a>`}).join("")}</div></div>`).join("");
+{const tile=x=>`<div class="partner${x.logo?"":" dummy"}">${x.logo?`<img loading="lazy" src="${x.logo}" alt="${x.name} logo">`:"<span>Your logo here</span>"}</div>`;
+let half=[];while(half.length<8)half=half.concat(PARTNERS);const t=$("#pt");
+t.innerHTML=half.map(tile).join("")+half.map(tile).join("").replace(/<img /g,'<img aria-hidden="true" ').replace(/alt="[^"]*"/g,'alt=""');
+t.style.setProperty("--dur",half.length*4+"s")}
+$("#cs").innerHTML=["General enquiry",...PRODUCTS.map(p=>p.n)].map(o=>`<option>${o}</option>`).join("");
+$("#yr").textContent=new Date().getFullYear();
+let cart={};try{const r=JSON.parse(localStorage.getItem("jq-cart")||"{}");for(const p of PRODUCTS){const q=r[p.id];if(Number.isInteger(q)&&q>0&&q<=99)cart[p.id]=q}}catch(e){}
+const save=()=>{try{localStorage.setItem("jq-cart",JSON.stringify(cart))}catch(e){}};
+function render(){let t=0,n=0;$("#ci").innerHTML=Object.entries(cart).map(([id,q])=>{const p=PRODUCTS.find(x=>x.id==id);if(!p)return"";t+=p.p*q;n+=q;return `<div class="item"><span>${p.n}<br><small>${fmt(p.p)} × ${q}</small></span><span><button class="btn o sm" data-m="${id}" aria-label="Remove one">−</button> <button class="btn o sm" data-a="${id}" aria-label="Add one">+</button></span></div>`}).join("")||"<p class='sub'>Your cart is empty.</p>";$("#cc").textContent=n;$("#ct").textContent=fmt(t)}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-a]"),m=e.target.closest("[data-m]");
+if(a){cart[a.dataset.a]=Math.min(99,(cart[a.dataset.a]||0)+1);save();render();openCart()}
+if(m){const k=m.dataset.m;if(--cart[k]<=0)delete cart[k];save();render()}});
+$("#cb").onclick=openCart;$("#cx").onclick=closeCart;addEventListener("keydown",e=>{if(e.key=="Escape")closeCart()});
+$("#co").onclick=()=>{const l=Object.entries(cart).map(([id,q])=>{const p=PRODUCTS.find(x=>x.id==id);return `${q} x ${p.n} (${fmt(p.p*q)})`}).join("\n");if(l)location.href=`mailto:${EMAIL}?subject=${encodeURIComponent("Order request")}&body=${encodeURIComponent(l+"\n\nName:\nPhone:")}`};
+$("#cf").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);for(const k of["n","e","m"])f.set(k,String(f.get(k)).trim().slice(0,2000));location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(f.get("s")+" - "+f.get("n"))}&body=${encodeURIComponent(f.get("m")+"\n\nFrom: "+f.get("e"))}`};
+function route(){const h=(location.hash||"#home").slice(1),id=document.getElementById(h)?.classList.contains("v")?h:"home";document.querySelectorAll("section.v").forEach(s=>s.classList.toggle("on",s.id==id));document.querySelectorAll("nav a.l").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+id));document.title=TITLES[id];closeCart();scrollTo(0,0)}
+
+const TITLES={home:"Home | Jazque Technologies",shop:"Services & Packages | Jazque Technologies",contact:"Contact Us | Jazque Technologies"};
+function openCart(){$("#drawer").classList.add("open");$("#cb").setAttribute("aria-expanded","true");$("#cx").focus()}
+function closeCart(){const d=$("#drawer");if(!d.classList.contains("open"))return;d.classList.remove("open");$("#cb").setAttribute("aria-expanded","false")}
+document.addEventListener("error",e=>{if(e.target.tagName=="IMG"&&e.target.closest(".ph")){const f=e.target.dataset.fb;if(f){delete e.target.dataset.fb;e.target.src=f}else e.target.remove()}},true);
+addEventListener("hashchange",route);route();render();
