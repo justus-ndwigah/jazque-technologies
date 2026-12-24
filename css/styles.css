@@ -164,3 +164,14 @@ nav a.l{order:3;flex:1 1 30%;text-align:center;padding:10px 4px;font-size:15px;b
 @media(min-width:761px) and (max-width:1000px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
 @media(max-width:600px){.g.key{grid-template-columns:1fr 1fr;gap:20px 14px}.key .ill{max-width:120px}.key h3{font-size:17px}.key p{font-size:14px}}
 @media(min-width:761px){.slide .cap{padding-left:clamp(84px,7vw,120px);padding-right:clamp(84px,7vw,120px)}}
+
+/* Work slides are whole-card links */
+.slide.link .cap{pointer-events:none}.slide.link .cap .btn{pointer-events:auto}
+/* Powering Growth: scrolling points with big stylised numerals */
+.marquee.keys{--gap:56px;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));margin-top:32px}.keys .marquee-track{align-items:flex-start}
+.keyitem{flex:none;width:clamp(260px,24vw,340px)}
+.keyitem h3{font-size:21px;margin:4px 0 6px}.keyitem p{margin:0}.keyitem .ill{max-width:170px;margin-top:18px}
+.bignum{font-family:Georgia,"Palatino Linotype","Book Antiqua",Palatino,serif;font-style:italic;font-weight:700;font-size:clamp(92px,9vw,136px);line-height:.85;letter-spacing:-.05em;background:linear-gradient(135deg,#0047E6 0%,#5B8CFF 55%,#B7CCFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.bignum::after{content:"";display:block;width:72px;height:5px;border-radius:5px;background:linear-gradient(90deg,#0047E6,rgba(0,71,230,0));margin:14px 0 14px 4px}
+@media(max-width:600px){.keyitem{width:260px}}
+.keys .marquee-track{align-items:stretch}.keyitem{display:flex;flex-direction:column}.keyitem .ill{margin-top:auto;padding-top:18px;width:170px}
