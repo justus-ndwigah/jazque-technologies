@@ -1,8 +1,10 @@
 const UNS=id=>`https://images.unsplash.com/${id}?auto=format&amp;fit=crop&amp;w=1200&amp;q=85`;
 const image=(id,alt)=>/^assets\//.test(id)?`<img loading="lazy" decoding="async" alt="${alt||""}" src="${id}">`:`<img loading="lazy" decoding="async" alt="${alt||""}" src="assets/images/${id}.jpg" data-fb="${UNS(id)}">`;
 const $=s=>document.querySelector(s),fmt=n=>"KES "+n.toLocaleString("en-KE");
-const pc=(p,add)=>`<div class="card"><div class="ph">${image(IMAGES.service[p.id-1],p.n+" representative image — replace with your own screenshot")}</div><h3>${p.n}</h3><p>${p.d}</p><div class="row"><span class="price">From ${fmt(p.p)}</span><button class="btn sm" data-a="${p.id}">Request package</button></div></div>`;
-$("#hp").innerHTML=PRODUCTS.slice(0,4).map(pc).join("");$("#pr").innerHTML=PRODUCTS.map(pc).join("");
+const prodImg=p=>{const st=IMAGES.service[p.id-1];return `<img loading="lazy" decoding="async" alt="${p.n}" src="assets/images/service-${p.id}.jpg" data-fb="assets/images/${st}.jpg ${UNS(st)}">`};
+const pc=(p,add)=>`<div class="card"><div class="ph">${prodImg(p)}</div><h3>${p.n}</h3><p>${p.d}</p><div class="row"><span class="price">From ${fmt(p.p)}</span><button class="btn sm" data-a="${p.id}">Request package</button></div></div>`;
+{const c=PRODUCTS.map(pc).join("");$("#hp").innerHTML=c+c.replace(/<div class="card">/g,'<div class="card" inert aria-hidden="true">').replace(/alt="[^"]*"/g,'alt=""');$("#hp").style.setProperty("--dur",PRODUCTS.length*9+"s")}
+$("#pr").innerHTML=PRODUCTS.map(pc).join("");
 $("#ky").innerHTML=KEY.map((k,i)=>`<div><div class="num">0${i+1}</div><h3>${k}</h3><p class="sub">${["We begin with the problem, the people using the solution and the outcome that matters.","Thoughtful access, reliable tooling and responsible data practices guide our delivery.","Solutions can be deployed to fit modern, connected ways of working.","Clear foundations make it easier to add features and serve more users over time."][i]}</p><div class="ph">${image(IMAGES.key[i],k+" technology visual — replaceable image link")}</div></div>`).join("");
 $("#wk").innerHTML=WORK.map((w,i)=>`<div class="card"><div class="ph">${image(IMAGES.work[i],w[0]+" project visual")}</div><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join("");
 const ICONS={website:['Website','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],linkedin:['LinkedIn','<path class="f" d="M4 9h4v11H4zM6 4a2 2 0 110 4 2 2 0 010-4zM10 9h4v1.5c.7-1 2-1.8 3.5-1.8 3 0 3.5 2 3.5 4.5V20h-4v-6c0-1.3-.3-2.2-1.6-2.2S14 12.7 14 14v6h-4z"/>'],x:['X','<path d="M4 4h4l12 16h-4zM20 4l-6.5 7M4 20l6.5-7"/>']};
@@ -29,6 +31,6 @@ function route(){const h=(location.hash||"#home").slice(1),id=document.getElemen
 const TITLES={home:"Home | Jazque Technologies",shop:"Services & Packages | Jazque Technologies",contact:"Contact Us | Jazque Technologies"};
 function openCart(){$("#drawer").classList.add("open");$("#cb").setAttribute("aria-expanded","true");$("#cx").focus()}
 function closeCart(){const d=$("#drawer");if(!d.classList.contains("open"))return;d.classList.remove("open");$("#cb").setAttribute("aria-expanded","false")}
-document.addEventListener("error",e=>{if(e.target.tagName=="IMG"&&e.target.closest(".ph")){const f=e.target.dataset.fb;if(f){delete e.target.dataset.fb;e.target.src=f}else e.target.remove()}},true);
+document.addEventListener("error",e=>{if(e.target.tagName=="IMG"&&e.target.closest(".ph")){const f=e.target.dataset.fb;const l=(e.target.dataset.fb||"").split(" ").filter(Boolean);if(l.length){e.target.dataset.fb=l.slice(1).join(" ");e.target.src=l[0]}else e.target.remove()}},true);
 addEventListener("hashchange",route);route();render();
 document.querySelectorAll(".ph img").forEach(i=>{if(i.complete&&i.naturalWidth===0)i.dispatchEvent(new Event("error"))});
