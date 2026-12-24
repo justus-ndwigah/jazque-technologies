@@ -48,8 +48,8 @@ footer{background:var(--navy);color:#B8C8E8;padding:40px 0;font-size:14px}footer
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .partners{background:var(--soft)}.partner a{display:grid;place-items:center;width:100%;height:100%}.partner img{max-width:100%;max-height:100%;object-fit:contain}
 .marquee{overflow:hidden;margin-top:28px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marquee-track{display:flex;align-items:center;gap:56px;width:max-content;animation:scrollL var(--dur,40s) linear infinite}.marquee:hover .marquee-track{animation-play-state:paused}
-@keyframes scrollL{to{transform:translateX(calc(-50% - 28px))}}
+.marquee-track{display:flex;align-items:center;gap:var(--gap,56px);width:max-content;animation:scrollL var(--dur,40s) linear infinite}.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes scrollL{to{transform:translateX(calc(-50% - var(--gap,56px)/2))}}
 .partner{flex:none;height:84px;display:flex;align-items:center;justify-content:center}.partner img{display:block;height:100%;width:auto;max-width:170px;object-fit:contain}
 .partner.dummy{min-width:130px;color:var(--muted);font-size:14px;opacity:.6}
 @media (prefers-reduced-motion:reduce){.marquee-track{animation:none}.marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
@@ -76,3 +76,14 @@ footer{background:var(--navy);color:#B8C8E8;padding:40px 0;font-size:14px}footer
 .hero .w .btn{background:#0047E6;border-color:#0047E6;color:#fff}.hero .w .btn.o{background:none;color:#0047E6;border-color:#0047E6}
 .hero-art img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
 @media(max-width:820px){.hero{padding:48px 0}.hero .w{grid-template-columns:1fr;gap:24px}.hero-art{max-width:520px;margin:0 auto}}
+
+/* Home: big scrolling service cards (right to left). Add class "ltr" to #hpm in index.html to reverse. */
+.marquee.big{--gap:28px;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));padding:6px 0}.marquee.big .marquee-track{align-items:stretch}
+.marquee.big.ltr .marquee-track{animation-direction:reverse}
+.marquee.big .card{flex:none;width:clamp(300px,34vw,480px)}
+/* Big cards on Home and Shop */
+#pr{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+#pr .card,.marquee.big .card{padding:20px;display:flex;flex-direction:column}
+#pr .card .ph,.marquee.big .card .ph{aspect-ratio:16/10;margin-bottom:18px}
+#pr .card h3,.marquee.big .card h3{font-size:22px}#pr .card .row,.marquee.big .card .row{margin-top:auto}
+@media (prefers-reduced-motion:reduce){.marquee-track>[inert]{display:none}}
