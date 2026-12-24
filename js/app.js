@@ -7,7 +7,7 @@ const shopCard=p=>`<div class="card" id="pkg-${p.id}"><div class="ph">${prodImg(
 const homeSlide=(p,i)=>`<article class="slide" role="group" aria-roledescription="slide" aria-label="${i+1} of ${PRODUCTS.length}"><div class="ph">${prodImg(p)}</div><div class="cap"><span class="num">0${i+1}</span><h3>${p.n}</h3><p>${p.d}</p><a class="btn" href="#shop" data-go="${p.id}">Request package</a></div></article>`;
 $("#hp").innerHTML=PRODUCTS.map(homeSlide).join("");
 $("#pr").innerHTML=PRODUCTS.map(shopCard).join("");
-const ky=KEY.map((k,i)=>`<div class="keyitem"><div class="bignum" aria-hidden="true">0${i+1}</div><h3>${k}</h3><p class="sub">${["We begin with the problem, the people using the solution and the outcome that matters.","Thoughtful access, reliable tooling and responsible data practices guide our delivery.","Solutions can be deployed to fit modern, connected ways of working.","Clear foundations make it easier to add features and serve more users over time."][i]}</p><img class="ill" src="assets/illustrations/${["discovery","secure","cloud","scale"][i]}.svg" alt="" width="200" height="200" loading="lazy"></div>`).join("");const kh=ky+ky;$("#ky").innerHTML=kh+kh.replace(/<div class="keyitem">/g,'<div class="keyitem" inert aria-hidden="true">');$("#ky").style.setProperty("--dur",KEY.length*14+"s");
+const ky=KEY.map((k,i)=>`<div class="keyitem"><img class="ill" src="assets/illustrations/${["discovery","secure","cloud","scale"][i]}.svg" alt="" width="200" height="200" loading="lazy"><div class="bignum" aria-hidden="true">0${i+1}</div><h3>${k}</h3><p class="sub">${["We begin with the problem, the people using the solution and the outcome that matters.","Thoughtful access, reliable tooling and responsible data practices guide our delivery.","Solutions can be deployed to fit modern, connected ways of working.","Clear foundations make it easier to add features and serve more users over time."][i]}</p></div>`).join("");const kh=ky+ky;$("#ky").innerHTML=kh+kh.replace(/<div class="keyitem">/g,'<div class="keyitem" inert aria-hidden="true">');$("#ky").style.setProperty("--dur",KEY.length*14+"s");
 {const ok=u=>/^https:\/\/[^\s"'<>]+$/.test(u||"");
 const im=i=>chainImg("work-"+(i+1),IMAGES.work[i],WORK[i][0]);
 $("#wk").innerHTML=WORK.map((w,i)=>`<article class="slide link" role="group" aria-roledescription="slide" aria-label="${i+1} of ${WORK.length}"><div class="ph"><a class="cover" href="#projects" data-gop="${i+1}" tabindex="-1" aria-hidden="true">${im(i)}</a></div><div class="cap"><span class="num">0${i+1}</span><h3>${w[0]}</h3><p>${w[1]}</p><a class="btn" href="#projects" data-gop="${i+1}">View project</a></div></article>`).join("");
@@ -38,16 +38,16 @@ const TITLES={home:"Home | Jazque Technologies",projects:"Projects | Jazque Tech
 function openCart(){$("#drawer").classList.add("open");$("#cb").setAttribute("aria-expanded","true");$("#cx").focus()}
 function closeCart(){const d=$("#drawer");if(!d.classList.contains("open"))return;d.classList.remove("open");$("#cb").setAttribute("aria-expanded","false")}
 document.addEventListener("error",e=>{if(e.target.tagName=="IMG"&&e.target.closest(".ph")){const f=e.target.dataset.fb;const l=(e.target.dataset.fb||"").split(" ").filter(Boolean);if(l.length){e.target.dataset.fb=l.slice(1).join(" ");e.target.src=l[0]}else e.target.remove()}},true);
-function carousel(box,tr,dots,n){const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;let idx=0,paused=false;
-dots.innerHTML=Array.from({length:n},(_,i)=>`<button aria-label="Go to item ${i+1}" data-i="${i}"></button>`).join("");
-const mark=()=>{if(!tr.clientWidth)return;idx=Math.round(tr.scrollLeft/tr.clientWidth);[...dots.children].forEach((d,i)=>d.classList.toggle("on",i==idx))};
-const go=i=>{if(!tr.clientWidth)return;idx=(i+n)%n;tr.scrollTo({left:idx*tr.clientWidth,behavior:rm?"auto":"smooth"})};
-tr.addEventListener("scroll",mark,{passive:true});mark();
+function carousel(box,tr,dots,n){const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;let idx=0,paused=false,per=1;
+const gap=()=>parseFloat(getComputedStyle(tr).columnGap)||0,sw=()=>tr.children[0].offsetWidth+gap();
+const layout=()=>{if(!tr.clientWidth)return;per=Math.max(1,Math.round((tr.clientWidth+gap())/sw()));const c=Math.max(1,n-per+1);if(dots.children.length!=c)dots.innerHTML=Array.from({length:c},(_,i)=>`<button aria-label="Go to item ${i+1}" data-i="${i}"></button>`).join("")};
+const mark=()=>{if(!tr.clientWidth)return;idx=Math.min(Math.round(tr.scrollLeft/sw()),Math.max(0,n-per));[...dots.children].forEach((d,i)=>d.classList.toggle("on",i==idx))};
+const go=i=>{if(!tr.clientWidth)return;layout();const m=n-per;idx=i>m?0:i<0?m:i;tr.scrollTo({left:idx*sw(),behavior:rm?"auto":"smooth"})};
+tr.addEventListener("scroll",mark,{passive:true});new ResizeObserver(()=>{layout();mark()}).observe(tr);
 box.querySelector(".prev").onclick=()=>go(idx-1);box.querySelector(".next").onclick=()=>go(idx+1);
 dots.onclick=e=>{const b=e.target.closest("[data-i]");if(b)go(+b.dataset.i)};
 ["mouseenter","focusin"].forEach(t=>box.addEventListener(t,()=>paused=true));["mouseleave","focusout"].forEach(t=>box.addEventListener(t,()=>paused=false));
-addEventListener("resize",()=>go(idx));
-if(!rm)setInterval(()=>{if(!paused&&!document.hidden&&$("#home").classList.contains("on"))go(idx+1)},6000)}
+if(!rm)setInterval(()=>{if(!paused&&!document.hidden&&$("#home").classList.contains("on"))go(idx+1)},4000)}
 carousel($("#hpc"),$("#hp"),$("#hpd"),PRODUCTS.length);
 carousel($("#wkc"),$("#wk"),$("#wkd"),WORK.length);
 addEventListener("hashchange",route);route();render();
