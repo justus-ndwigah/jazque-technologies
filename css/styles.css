@@ -111,3 +111,22 @@ footer{background:var(--navy);color:#B8C8E8;padding:40px 0;font-size:14px}footer
 .slide .cap .btn{margin-top:18px}
 .marquee.big .card{color:var(--text)}.marquee.big .card h3{color:var(--text)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .car-dots button{background:rgba(255,255,255,.35)}:root:not([data-theme="light"]) .car-dots button.on{background:#fff}}
+
+/* Headings: accent words in brand blue, as in the hero */
+h2 em{font-style:normal;color:var(--blue)}.team h2 em,.cta h2 em{color:#8BB0FF}
+/* Illustrations: no frame, blend into the section */
+.ill{display:block;width:100%;height:auto;border:0;border-radius:0;background:none;box-shadow:none}
+.split .ill{max-width:600px;margin:0 auto}.key .ill{max-width:190px;margin-top:14px}
+/* Our Work: soft blue-grey backdrop that lets the white cards stand out */
+.work{background:linear-gradient(180deg,#EAF0FC,#DDE8F8);color:var(--text)}.work h2{color:var(--navy)}.work .sub{color:var(--muted)}
+.marquee.big .card{box-shadow:0 14px 34px rgba(10,18,64,.10);border-color:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .work{background:linear-gradient(180deg,#0B1A36,#0A1630)}:root:not([data-theme="light"]) .work h2{color:#fff}}
+:root[data-theme="dark"] .work{background:linear-gradient(180deg,#0B1A36,#0A1630)}:root[data-theme="dark"] .work h2{color:#fff}
+/* Compact footer */
+.top a{color:inherit}.top .w{gap:24px}
+footer{padding:28px 0 14px}footer .w{display:block}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:24px}.fcol{display:flex;flex-direction:column;gap:5px}
+.fcol h4{margin:0 0 4px;color:#fff;font-size:14px;letter-spacing:.04em}.fcol a{color:#B8C8E8;font-size:14px;word-break:break-word}.fcol a:hover{color:#fff}
+footer .logo{color:#fff;margin:0}footer .logo small{color:#9FB0CE}footer .logo img{width:44px;height:44px}.fbrand p{margin:8px 0 0}
+.fbar{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:12px;font-size:13px}
+@media(max-width:820px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
