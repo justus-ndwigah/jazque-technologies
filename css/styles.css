@@ -87,3 +87,21 @@ footer{background:var(--navy);color:#B8C8E8;padding:40px 0;font-size:14px}footer
 #pr .card .ph,.marquee.big .card .ph{aspect-ratio:16/10;margin-bottom:18px}
 #pr .card h3,.marquee.big .card h3{font-size:22px}#pr .card .row,.marquee.big .card .row{margin-top:auto}
 @media (prefers-reduced-motion:reduce){.marquee-track>[inert]{display:none}}
+
+/* Home services: no prices; highlight a package when arriving from Home */
+.flash{animation:flash 2s ease}@keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--sky)}100%{box-shadow:0 0 0 0 transparent}}
+/* Our Work: large carousel */
+.work{background:linear-gradient(rgba(10,18,64,.86),rgba(10,18,64,.94)),url("../assets/images/bg-work.jpg") center/cover no-repeat,var(--navy);color:#fff}
+.work h2{color:#fff}.work .sub{color:#C9D6F0}.carousel{position:relative}
+.car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px}.car-track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;min-height:clamp(380px,62vh,640px);border-radius:20px;overflow:hidden;background:#16305C}
+.slide .ph{position:absolute;inset:0;border-radius:0;margin:0;aspect-ratio:auto;background:#16305C}
+.slide .cap{position:absolute;left:0;right:0;bottom:0;padding:120px clamp(24px,4vw,56px) clamp(24px,4vw,48px);background:linear-gradient(transparent,rgba(10,18,64,.95))}
+.slide .cap h3{font-size:clamp(26px,3.6vw,44px);margin:6px 0;color:#fff}.slide .cap p{max-width:60ch;color:#E3EAF8;margin:0;font-size:clamp(15px,1.6vw,19px)}.slide .num{color:#8BB0FF;font-weight:800;letter-spacing:.12em}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#0A1240;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.car-btn.prev{left:14px}.car-btn.next{right:14px}.car-btn:hover{background:#fff}
+.car-dots{display:flex;justify-content:center;gap:10px;margin-top:18px}.car-dots button{width:10px;height:10px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer;transition:width .25s}.car-dots button.on{background:#fff;width:28px}
+/* Optional background photos (add the files to assets/images/; navy shows until then) */
+.cta{background:linear-gradient(rgba(10,18,64,.88),rgba(10,18,64,.92)),url("../assets/images/bg-cta.jpg") center/cover no-repeat,var(--navy)}
+.team{background:linear-gradient(rgba(10,18,64,.93),rgba(10,18,64,.96)),url("../assets/images/bg-team.jpg") center/cover no-repeat,var(--navy)}
+@media(max-width:600px){.car-btn{width:42px;height:42px;font-size:24px}.slide{min-height:420px}}
