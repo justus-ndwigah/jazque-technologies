@@ -9,9 +9,10 @@ $("#hp").innerHTML=PRODUCTS.map(homeSlide).join("");
 $("#pr").innerHTML=PRODUCTS.map(shopCard).join("");
 $("#ky").innerHTML=KEY.map((k,i)=>`<div><div class="num">0${i+1}</div><h3>${k}</h3><p class="sub">${["We begin with the problem, the people using the solution and the outcome that matters.","Thoughtful access, reliable tooling and responsible data practices guide our delivery.","Solutions can be deployed to fit modern, connected ways of working.","Clear foundations make it easier to add features and serve more users over time."][i]}</p><img class="ill" src="assets/illustrations/${["discovery","secure","cloud","scale"][i]}.svg" alt="" width="200" height="200" loading="lazy"></div>`).join("");
 {const ok=u=>/^https:\/\/[^\s"'<>]+$/.test(u||"");
-const c=WORK.map((w,i)=>{const img=chainImg("work-"+(i+1),IMAGES.work[i],w[0]),L=ok(w[2]);
-return `<div class="card"><div class="ph">${L?`<a class="cover" href="${w[2]}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">${img}</a>`:img}</div><h3>${w[0]}</h3><p>${w[1]}</p><div class="row">${L?`<a class="btn sm" href="${w[2]}" target="_blank" rel="noopener noreferrer" aria-label="View ${w[0]} live site (opens in a new tab)">View live site ↗</a>`:""}</div></div>`}).join("");
-$("#wk").innerHTML=c+c.replace(/<div class="card">/g,'<div class="card" inert aria-hidden="true">').replace(/alt="[^"]*"/g,'alt=""');$("#wk").style.setProperty("--dur",WORK.length*9+"s")}
+const im=i=>chainImg("work-"+(i+1),IMAGES.work[i],WORK[i][0]);
+const c=WORK.map((w,i)=>`<a class="card" href="#projects" data-gop="${i+1}" aria-label="View project: ${w[0]}"><div class="ph">${im(i)}</div><h3>${w[0]}</h3><p>${w[1]}</p><div class="row"><span class="more">View project →</span></div></a>`).join("");
+$("#wk").innerHTML=c+c.replace(/<a class="card"/g,'<a class="card" inert aria-hidden="true" tabindex="-1"').replace(/alt="[^"]*"/g,'alt=""');$("#wk").style.setProperty("--dur",WORK.length*9+"s");
+$("#pj").innerHTML=WORK.map((w,i)=>{const L=ok(w[2]),img=im(i);return `<div class="card" id="proj-${i+1}"><div class="ph">${L?`<a class="cover" href="${w[2]}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">${img}</a>`:img}</div><h3>${w[0]}</h3><p>${w[1]}</p><div class="row">${L?`<a class="btn sm" href="${w[2]}" target="_blank" rel="noopener noreferrer" aria-label="View ${w[0]} live site (opens in a new tab)">View live site ↗</a>`:""}<a class="btn o sm" href="#contact">Start a similar project</a></div></div>`}).join("")}
 const ICONS={website:['Website','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],linkedin:['LinkedIn','<path class="f" d="M4 9h4v11H4zM6 4a2 2 0 110 4 2 2 0 010-4zM10 9h4v1.5c.7-1 2-1.8 3.5-1.8 3 0 3.5 2 3.5 4.5V20h-4v-6c0-1.3-.3-2.2-1.6-2.2S14 12.7 14 14v6h-4z"/>'],x:['X','<path d="M4 4h4l12 16h-4zM20 4l-6.5 7M4 20l6.5-7"/>']};
 const DEF={website:"#home",linkedin:"https://www.linkedin.com/",x:"https://x.com/"};
 const okUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(u);
@@ -25,16 +26,16 @@ $("#yr").textContent=new Date().getFullYear();
 let cart={};try{const r=JSON.parse(localStorage.getItem("jq-cart")||"{}");for(const p of PRODUCTS){const q=r[p.id];if(Number.isInteger(q)&&q>0&&q<=99)cart[p.id]=q}}catch(e){}
 const save=()=>{try{localStorage.setItem("jq-cart",JSON.stringify(cart))}catch(e){}};
 function render(){let t=0,n=0;$("#ci").innerHTML=Object.entries(cart).map(([id,q])=>{const p=PRODUCTS.find(x=>x.id==id);if(!p)return"";t+=p.p*q;n+=q;return `<div class="item"><span>${p.n}<br><small>${fmt(p.p)} × ${q}</small></span><span><button class="btn o sm" data-m="${id}" aria-label="Remove one">−</button> <button class="btn o sm" data-a="${id}" aria-label="Add one">+</button></span></div>`}).join("")||"<p class='sub'>Your cart is empty.</p>";$("#cc").textContent=n;$("#ct").textContent=fmt(t)}
-let goPkg=null;
-document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)goPkg=g.dataset.go;const a=e.target.closest("[data-a]"),m=e.target.closest("[data-m]");
+let goPkg=null,goProj=null;
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)goPkg=g.dataset.go;const gp=e.target.closest("[data-gop]");if(gp)goProj=gp.dataset.gop;const a=e.target.closest("[data-a]"),m=e.target.closest("[data-m]");
 if(a){cart[a.dataset.a]=Math.min(99,(cart[a.dataset.a]||0)+1);save();render();openCart()}
 if(m){const k=m.dataset.m;if(--cart[k]<=0)delete cart[k];save();render()}});
 $("#cb").onclick=openCart;$("#cx").onclick=closeCart;addEventListener("keydown",e=>{if(e.key=="Escape")closeCart()});
 $("#co").onclick=()=>{const l=Object.entries(cart).map(([id,q])=>{const p=PRODUCTS.find(x=>x.id==id);return `${q} x ${p.n} (${fmt(p.p*q)})`}).join("\n");if(l)location.href=`mailto:${EMAIL}?subject=${encodeURIComponent("Order request")}&body=${encodeURIComponent(l+"\n\nName:\nPhone:")}`};
 $("#cf").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);for(const k of["n","e","m"])f.set(k,String(f.get(k)).trim().slice(0,2000));location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(f.get("s")+" - "+f.get("n"))}&body=${encodeURIComponent(f.get("m")+"\n\nFrom: "+f.get("e"))}`};
-function route(){const h=(location.hash||"#home").slice(1),id=document.getElementById(h)?.classList.contains("v")?h:"home";document.querySelectorAll("section.v").forEach(s=>s.classList.toggle("on",s.id==id));document.querySelectorAll("nav a.l").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+id));document.title=TITLES[id];closeCart();const t=goPkg&&id=="shop"&&document.getElementById("pkg-"+goPkg);goPkg=null;if(t){t.scrollIntoView({block:"center"});t.classList.add("flash");setTimeout(()=>t.classList.remove("flash"),2200)}else scrollTo(0,0)}
+function route(){const h=(location.hash||"#home").slice(1),id=document.getElementById(h)?.classList.contains("v")?h:"home";document.querySelectorAll("section.v").forEach(s=>s.classList.toggle("on",s.id==id));document.querySelectorAll("nav a.l").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+id));document.title=TITLES[id];closeCart();const t=(goPkg&&id=="shop"&&document.getElementById("pkg-"+goPkg))||(goProj&&id=="projects"&&document.getElementById("proj-"+goProj));goPkg=goProj=null;if(t){t.scrollIntoView({block:"center"});t.classList.add("flash");setTimeout(()=>t.classList.remove("flash"),2200)}else scrollTo(0,0)}
 
-const TITLES={home:"Home | Jazque Technologies",shop:"Services & Packages | Jazque Technologies",contact:"Contact Us | Jazque Technologies"};
+const TITLES={home:"Home | Jazque Technologies",projects:"Projects | Jazque Technologies",shop:"Services & Packages | Jazque Technologies",contact:"Contact Us | Jazque Technologies"};
 function openCart(){$("#drawer").classList.add("open");$("#cb").setAttribute("aria-expanded","true");$("#cx").focus()}
 function closeCart(){const d=$("#drawer");if(!d.classList.contains("open"))return;d.classList.remove("open");$("#cb").setAttribute("aria-expanded","false")}
 document.addEventListener("error",e=>{if(e.target.tagName=="IMG"&&e.target.closest(".ph")){const f=e.target.dataset.fb;const l=(e.target.dataset.fb||"").split(" ").filter(Boolean);if(l.length){e.target.dataset.fb=l.slice(1).join(" ");e.target.src=l[0]}else e.target.remove()}},true);
@@ -51,3 +52,4 @@ if(!rm)setInterval(()=>{if(!paused&&!document.hidden&&$("#home").classList.conta
 carousel($("#hpc"),$("#hp"),$("#hpd"),PRODUCTS.length);
 addEventListener("hashchange",route);route();render();
 document.querySelectorAll(".ph img").forEach(i=>{if(i.complete&&i.naturalWidth===0)i.dispatchEvent(new Event("error"))});
+
