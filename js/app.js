@@ -31,3 +31,4 @@ function openCart(){$("#drawer").classList.add("open");$("#cb").setAttribute("ar
 function closeCart(){const d=$("#drawer");if(!d.classList.contains("open"))return;d.classList.remove("open");$("#cb").setAttribute("aria-expanded","false")}
 document.addEventListener("error",e=>{if(e.target.tagName=="IMG"&&e.target.closest(".ph")){const f=e.target.dataset.fb;if(f){delete e.target.dataset.fb;e.target.src=f}else e.target.remove()}},true);
 addEventListener("hashchange",route);route();render();
+document.querySelectorAll(".ph img").forEach(i=>{if(i.complete&&i.naturalWidth===0)i.dispatchEvent(new Event("error"))});
