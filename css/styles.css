@@ -141,3 +141,9 @@ footer .logo{color:#fff;margin:0}footer .logo small{color:#9FB0CE}footer .logo i
 .team .card h3{color:var(--text)}.team .card .role{color:var(--blue);background:rgba(0,71,230,.08);padding:4px 12px;border-radius:99px;font-size:12px}
 .team .soc a{border-color:var(--line);color:var(--blue);background:var(--bg)}.team .soc a[href]:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .team .card .role{background:rgba(139,176,255,.14)}}
+
+/* Projects tab (same large static cards as the Shop) */
+#pj{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+#pj .card{padding:20px;display:flex;flex-direction:column}#pj .card .ph{aspect-ratio:16/10;margin-bottom:18px}#pj .card h3{font-size:22px}
+#pj .card .row{margin-top:auto;justify-content:flex-start;flex-wrap:wrap;gap:12px}
+a.card{text-decoration:none}.more{color:var(--blue);font-weight:700;font-size:15px}.marquee.big a.card:hover .more{text-decoration:underline}
