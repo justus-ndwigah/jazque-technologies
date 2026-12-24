@@ -105,3 +105,9 @@ footer{background:var(--navy);color:#B8C8E8;padding:40px 0;font-size:14px}footer
 .cta{background:linear-gradient(rgba(10,18,64,.88),rgba(10,18,64,.92)),url("../assets/images/bg-cta.jpg") center/cover no-repeat,var(--navy)}
 .team{background:linear-gradient(rgba(10,18,64,.93),rgba(10,18,64,.96)),url("../assets/images/bg-team.jpg") center/cover no-repeat,var(--navy)}
 @media(max-width:600px){.car-btn{width:42px;height:42px;font-size:24px}.slide{min-height:420px}}
+
+/* Swap: services = carousel (light section), work = scrolling cards */
+.car-dots button{background:rgba(10,18,64,.25)}.car-dots button.on{background:var(--blue)}
+.slide .cap .btn{margin-top:18px}
+.marquee.big .card{color:var(--text)}.marquee.big .card h3{color:var(--text)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .car-dots button{background:rgba(255,255,255,.35)}:root:not([data-theme="light"]) .car-dots button.on{background:#fff}}
