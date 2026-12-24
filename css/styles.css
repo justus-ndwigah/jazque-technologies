@@ -147,3 +147,20 @@ footer .logo{color:#fff;margin:0}footer .logo small{color:#9FB0CE}footer .logo i
 #pj .card{padding:20px;display:flex;flex-direction:column}#pj .card .ph{aspect-ratio:16/10;margin-bottom:18px}#pj .card h3{font-size:22px}
 #pj .card .row{margin-top:auto;justify-content:flex-start;flex-wrap:wrap;gap:12px}
 a.card{text-decoration:none}.more{color:var(--blue);font-weight:700;font-size:15px}.marquee.big a.card:hover .more{text-decoration:underline}
+
+/* Responsive fixes */
+body{overflow-x:clip}
+@media(max-width:760px){
+.top{font-size:12px}.top .w{flex-wrap:wrap;justify-content:center;gap:2px 16px}.top a{white-space:nowrap}
+nav{flex-wrap:wrap;height:auto;min-height:0;padding:8px 0 0;gap:6px 8px}
+.logo{gap:8px;font-size:15px}.logo img{width:44px;height:44px}.logo small{font-size:8px}
+nav .btn.sm{white-space:nowrap;padding:9px 14px}
+nav a.l{order:3;flex:1 1 30%;text-align:center;padding:10px 4px;font-size:15px;border-top:1px solid var(--line)}nav a.l.on{font-size:16px}
+.btn.sm{padding:10px 16px}.car-btn{top:30%}
+.sec{padding:52px 0}.team{padding:56px 0}.cta{padding:48px 0}
+.slide .cap{padding-top:90px}.slide .cap h3{font-size:26px}
+}
+@media(max-width:520px){.fgrid{grid-template-columns:1fr}.fbrand{grid-column:auto}.hd .btn{width:100%;text-align:center}.hero .btn{display:block;text-align:center;margin:10px 0 0}.contact-form,form{max-width:100%}.partner{width:auto}}
+@media(min-width:761px) and (max-width:1000px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
+@media(max-width:600px){.g.key{grid-template-columns:1fr 1fr;gap:20px 14px}.key .ill{max-width:120px}.key h3{font-size:17px}.key p{font-size:14px}}
+@media(min-width:761px){.slide .cap{padding-left:clamp(84px,7vw,120px);padding-right:clamp(84px,7vw,120px)}}
