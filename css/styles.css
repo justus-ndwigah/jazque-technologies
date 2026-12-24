@@ -175,3 +175,19 @@ nav a.l{order:3;flex:1 1 30%;text-align:center;padding:10px 4px;font-size:15px;b
 .bignum::after{content:"";display:block;width:72px;height:5px;border-radius:5px;background:linear-gradient(90deg,#0047E6,rgba(0,71,230,0));margin:14px 0 14px 4px}
 @media(max-width:600px){.keyitem{width:260px}}
 .keys .marquee-track{align-items:stretch}.keyitem{display:flex;flex-direction:column}.keyitem .ill{margin-top:auto;padding-top:18px;width:170px}
+
+/* Powering Growth: image on top, smaller numerals tucked under it */
+.keyitem .ill{margin:0 0 -30px;padding:0;width:150px;position:relative}
+.bignum{position:relative;z-index:1;font-size:clamp(46px,4.4vw,64px);line-height:1;padding-right:.1em}
+.bignum::after{width:48px;height:4px;margin:10px 0 12px 3px}
+.keyitem h3{margin-top:0}
+/* Our Work on laptops/desktops: three cards per view */
+@media(min-width:900px){
+.work .car-track{gap:28px;border-radius:0;padding:24px 24px 38px;margin:-24px -24px -14px;scroll-padding-inline:24px}
+.work .slide{flex:0 0 calc((100% - 56px)/3);min-height:0;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 34px rgba(10,18,64,.10);display:flex;flex-direction:column}
+.work .slide .ph{position:relative;inset:auto;aspect-ratio:16/10;flex:none;background:var(--ph)}
+.work .slide .cap{position:static;background:none;padding:22px 22px 24px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.work .slide .cap h3{font-size:22px;color:var(--text);margin:4px 0 8px}.work .slide .cap p{color:var(--muted);font-size:15px;max-width:none;margin:0 0 18px}.work .slide .num{color:var(--blue)}
+.work .slide .cap .btn{margin-top:auto}
+.work .car-btn{top:42%}.work .car-btn.prev{left:-26px}.work .car-btn.next{right:-26px}
+}
