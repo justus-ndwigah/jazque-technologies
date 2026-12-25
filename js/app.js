@@ -1,7 +1,7 @@
 const UNS=id=>`https://images.unsplash.com/${id}?auto=format&amp;fit=crop&amp;w=1200&amp;q=85`;
 const image=(id,alt)=>/^assets\//.test(id)?`<img loading="lazy" decoding="async" alt="${alt||""}" src="${id}">`:`<img loading="lazy" decoding="async" alt="${alt||""}" src="assets/images/${id}.jpg" data-fb="${UNS(id)}">`;
 const $=s=>document.querySelector(s),fmt=n=>"KES "+n.toLocaleString("en-KE");
-const chainImg=(name,stock,alt)=>`<img loading="lazy" decoding="async" alt="${alt}" src="assets/images/${name}.jpg" data-fb="assets/images/${stock}.jpg ${UNS(stock)}">`;
+const chainImg=(name,stock,alt)=>`<img loading="lazy" decoding="async" alt="${alt}" src="assets/images/${name}.webp" data-fb="assets/images/${name}.jpg assets/images/${stock}.jpg ${UNS(stock)}">`;
 const prodImg=p=>chainImg("service-"+p.id,IMAGES.service[p.id-1],p.n);
 const shopCard=p=>`<div class="card" id="pkg-${p.id}"><div class="ph">${prodImg(p)}</div><h3>${p.n}</h3><p>${p.d}</p><div class="row"><span class="price">From ${fmt(p.p)}</span><button class="btn sm" data-a="${p.id}">Request package</button></div></div>`;
 const homeSlide=(p,i)=>`<article class="slide" role="group" aria-roledescription="slide" aria-label="${i+1} of ${PRODUCTS.length}"><div class="ph">${prodImg(p)}</div><div class="cap"><span class="num">0${i+1}</span><h3>${p.n}</h3><p>${p.d}</p><a class="btn" href="#shop" data-go="${p.id}">Request package</a></div></article>`;
