@@ -191,3 +191,7 @@ nav a.l{order:3;flex:1 1 30%;text-align:center;padding:10px 4px;font-size:15px;b
 .work .slide .cap .btn{margin-top:auto}
 .work .car-btn{top:42%}.work .car-btn.prev{left:-26px}.work .car-btn.next{right:-26px}
 }
+
+/* Powering Growth: numeral first, then illustration, then text */
+.bignum{font-size:clamp(36px,3.4vw,50px)}.bignum::after{width:44px;height:4px;margin:8px 0 4px 3px}
+.keyitem .ill{margin:0 0 14px;width:140px}
