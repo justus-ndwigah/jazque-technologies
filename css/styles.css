@@ -238,3 +238,5 @@ section.v .sec h1{font-size:clamp(26px,3.4vw,38px);line-height:1.2;margin:0 0 8p
 .chat-n{margin:0;padding:0 14px 10px;font-size:11.5px;color:var(--muted)}
 @media(max-width:520px){.chat{right:8px;left:8px;width:auto;height:calc(100vh - 16px);height:calc(100dvh - 16px);bottom:8px}.chat-btn-t{display:none}.chat-btn{padding:14px 16px}}
 @media (prefers-reduced-motion:no-preference){.msg{animation:pop .2s ease}@keyframes pop{from{opacity:0;transform:translateY(6px)}}}
+
+.approach-img{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;border-radius:28px;box-shadow:0 24px 60px rgba(10,18,64,.18)}
