@@ -38,19 +38,21 @@ const TITLES={home:"Home | Jazque Technologies",projects:"Projects | Jazque Tech
 function openCart(){$("#drawer").classList.add("open");$("#cb").setAttribute("aria-expanded","true");$("#cx").focus()}
 function closeCart(){const d=$("#drawer");if(!d.classList.contains("open"))return;d.classList.remove("open");$("#cb").setAttribute("aria-expanded","false")}
 document.addEventListener("error",e=>{if(e.target.tagName=="IMG"&&e.target.closest(".ph")){const f=e.target.dataset.fb;const l=(e.target.dataset.fb||"").split(" ").filter(Boolean);if(l.length){e.target.dataset.fb=l.slice(1).join(" ");e.target.src=l[0]}else e.target.remove()}},true);
-function carousel(box,tr,dots,n){const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;let idx=0,paused=false,per=1;
+function carousel(box,tr,dots,n,paged){const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;let idx=0,paused=false,per=1;
 const gap=()=>parseFloat(getComputedStyle(tr).columnGap)||0,sw=()=>tr.children[0].offsetWidth+gap();
-const layout=()=>{if(!tr.clientWidth)return;per=Math.max(1,Math.round((tr.clientWidth+gap())/sw()));const c=Math.max(1,n-per+1);if(dots.children.length!=c)dots.innerHTML=Array.from({length:c},(_,i)=>`<button aria-label="Go to item ${i+1}" data-i="${i}"></button>`).join("")};
-const mark=()=>{if(!tr.clientWidth)return;idx=Math.min(Math.round(tr.scrollLeft/sw()),Math.max(0,n-per));[...dots.children].forEach((d,i)=>d.classList.toggle("on",i==idx))};
-const go=i=>{if(!tr.clientWidth)return;layout();const m=n-per;idx=i>m?0:i<0?m:i;tr.scrollTo({left:idx*sw(),behavior:rm?"auto":"smooth"})};
+const layout=()=>{if(!tr.clientWidth)return;per=Math.max(1,Math.round((tr.clientWidth+gap())/sw()));const c=paged?Math.ceil(n/per):Math.max(1,n-per+1);if(dots.children.length!=c)dots.innerHTML=Array.from({length:c},(_,i)=>`<button aria-label="Go to ${paged?"page":"item"} ${i+1}" data-i="${i}"></button>`).join("")};
+const mark=()=>{if(!tr.clientWidth)return;idx=Math.min(Math.round(tr.scrollLeft/sw()),Math.max(0,n-per));const d=paged?Math.round(idx/per):idx;[...dots.children].forEach((x,i)=>x.classList.toggle("on",i==d))};
+const go=i=>{if(!tr.clientWidth)return;layout();const m=Math.max(0,n-per),cur=idx;idx=i>m?(cur>=m?0:m):i<0?(cur<=0?m:0):i;tr.scrollTo({left:idx*sw(),behavior:rm?"auto":"smooth"})};
+const step=()=>paged?per:1;
 tr.addEventListener("scroll",mark,{passive:true});new ResizeObserver(()=>{layout();mark()}).observe(tr);
-box.querySelector(".prev").onclick=()=>go(idx-1);box.querySelector(".next").onclick=()=>go(idx+1);
-dots.onclick=e=>{const b=e.target.closest("[data-i]");if(b)go(+b.dataset.i)};
+box.querySelector(".prev").onclick=()=>go(idx-step());box.querySelector(".next").onclick=()=>go(idx+step());
+dots.onclick=e=>{const b=e.target.closest("[data-i]");if(b)go(paged?+b.dataset.i*per:+b.dataset.i)};
 ["mouseenter","focusin"].forEach(t=>box.addEventListener(t,()=>paused=true));["mouseleave","focusout"].forEach(t=>box.addEventListener(t,()=>paused=false));
-if(!rm)setInterval(()=>{if(!paused&&!document.hidden&&!document.body.classList.contains("paused")&&$("#home").classList.contains("on"))go(idx+1)},4000)}
-carousel($("#hpc"),$("#hp"),$("#hpd"),PRODUCTS.length);
+if(!rm)setInterval(()=>{if(!paused&&!document.hidden&&!document.body.classList.contains("paused")&&$("#home").classList.contains("on"))go(idx+step())},4000)}
+carousel($("#hpc"),$("#hp"),$("#hpd"),PRODUCTS.length,true);
 carousel($("#wkc"),$("#wk"),$("#wkd"),WORK.length);
 addEventListener("hashchange",route);route();render();
 document.querySelectorAll(".ph img").forEach(i=>{if(i.complete&&i.naturalWidth===0)i.dispatchEvent(new Event("error"))});
-document.querySelectorAll(".biz").forEach(b=>{const r=[["Trading name",BUSINESS.tradingName],["Registered business name",BUSINESS.legalName],["Registration number",BUSINESS.regNo],["Address",BUSINESS.address],["ODPC registration number",BUSINESS.odpcNo],["Email",BUSINESS.email],["Phone",BUSINESS.phone]].filter(x=>x[1]);b.innerHTML="<dl>"+r.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")+"</dl>"});
+const B=typeof BUSINESS!=="undefined"?BUSINESS:{tradingName:"Jazque Technologies",email:"jazquetechnologies@gmail.com",phone:"+254 741 209 140"};
+document.querySelectorAll(".biz").forEach(b=>{const r=[["Trading name",B.tradingName],["Registered business name",B.legalName],["Registration number",B.regNo],["Address",B.address],["ODPC registration number",B.odpcNo],["Email",B.email],["Phone",B.phone]].filter(x=>x[1]);b.innerHTML="<dl>"+r.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")+"</dl>"});
 $("#pm").onclick=e=>{const on=document.body.classList.toggle("paused");e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"Resume animations":"Pause animations"};
