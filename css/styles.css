@@ -244,3 +244,19 @@ section.v .sec h1{font-size:clamp(26px,3.4vw,38px);line-height:1.2;margin:0 0 8p
 .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px;align-items:center}.contact-main form{max-width:580px}
 .contact-art .ill{max-width:600px;margin:0 auto}
 @media(max-width:899px){.contact-grid{grid-template-columns:1fr}.contact-art{display:none}}
+
+/* Home services: show each picture in full (never cropped), text underneath */
+#hpc{max-width:1180px;margin-inline:auto;container-type:inline-size}
+#hpc .slide{min-height:0;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+#hpc .slide .ph{position:relative;inset:auto;aspect-ratio:16/9;flex:none;background:var(--soft);border-radius:0}
+#hpc .slide .ph img{object-fit:contain}
+#hpc .slide .cap{position:static;background:none;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;align-items:center;padding:22px clamp(20px,3vw,36px) 26px}
+#hpc .slide .cap>.num,#hpc .slide .cap>h3,#hpc .slide .cap>p{grid-column:1}
+#hpc .slide .cap>.btn{grid-column:2;grid-row:1/4;margin:0;align-self:center}
+#hpc .slide .cap h3{color:var(--text);font-size:clamp(22px,2.4vw,30px);margin:4px 0 6px}
+#hpc .slide .cap p{color:var(--muted);max-width:70ch;font-size:16px;margin:0}
+#hpc .slide .num{color:var(--blue)}
+#hpc .car-btn{top:28.125cqw}
+@media(max-width:700px){#hpc .slide .cap{grid-template-columns:1fr}#hpc .slide .cap>.btn{grid-column:1;grid-row:auto;margin-top:16px;justify-self:start}}
+/* Shop cards: same full pictures */
+#pr .card .ph{aspect-ratio:16/9;background:var(--soft)}#pr .card .ph img{object-fit:contain}
