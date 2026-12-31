@@ -17,4 +17,4 @@ const BUSINESS={tradingName:"Jazque Technologies",legalName:"JazqueTechnologies"
 RUARAKA",email:"jazquetechnologies@gmail.com",phone:"+254 741 209 140"};
 
 // Social media and chat links (https only). Empty ones are hidden. WhatsApp uses the company phone number.
-const SOCIAL={whatsapp:"https://wa.me/254741209140?text=Hello%20Jazque%20Technologies",tiktok:"https://www.tiktok.com/@jazque_technologies?lang=en-GB",x:"https://x.com/jazquetech"};
+const SOCIAL={whatsapp:"https://wa.me/254741209140?text=Hello%20Jazque%20Technologies",x:"https://x.com/jazquetech"};
