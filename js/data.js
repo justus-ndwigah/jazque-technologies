@@ -13,7 +13,8 @@ const TEAM=[{name:"Full Name",role:"Chief Executive Officer",bio:"Sets the compa
 const PARTNERS=[{name:"TechMunga Computers",logo:"assets/partners/Techmunga Computers Partner Badge.webp"},{name:"Partner 2",logo:"assets/partners/Techmunga Computers Partner Badge.webp"},{name:"Partner 3",logo:"assets/partners/Techmunga Computers Partner Badge.webp"},{name:"Partner 4",logo:"assets/partners/Techmunga Computers Partner Badge.webp"},{name:"Partner 5",logo:"assets/partners/Techmunga Computers Partner Badge.webp"},{name:"Partner 6",logo:"assets/partners/Techmunga Computers Partner Badge.webp"}];
 
 // Business details shown on the legal pages. Fill in what applies; empty values are not shown.
-const BUSINESS={tradingName:"Jazque Technologies",legalName:"",regNo:"",address:"",odpcNo:"",email:"jazquetechnologies@gmail.com",phone:"+254 741 209 140"};
+const BUSINESS={tradingName:"Jazque Technologies",legalName:"JazqueTechnologies",regNo:"BN-Y6SDR9YQ",address:"P.O BOX 240, 00618 -
+RUARAKA",email:"jazquetechnologies@gmail.com",phone:"+254 741 209 140"};
 
 // Social media and chat links (https only). Empty ones are hidden. WhatsApp uses the company phone number.
-const SOCIAL={whatsapp:"https://wa.me/254741209140?text=Hello%20Jazque%20Technologies",facebook:"",instagram:"",x:""};
+const SOCIAL={whatsapp:"https://wa.me/254741209140?text=Hello%20Jazque%20Technologies",tiktok:"https://www.tiktok.com/@jazque_technologies?lang=en-GB",x:"https://x.com/jazquetech"};
