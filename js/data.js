@@ -16,4 +16,6 @@ const PARTNERS=[{name:"TechMunga Computers",logo:"assets/partners/Techmunga Comp
 const BUSINESS={tradingName:"Jazque Technologies",legalName:"JazqueTechnologies",regNo:"BN-Y6SDR9YQ",address:"P.O. BOX 240, 00618-RUARAKA",email:"jazquetechnologies@gmail.com",phone:"+254 741 209 140"};
 
 // Social media and chat links (https only). Empty ones are hidden. WhatsApp uses the company phone number.
-const SOCIAL={whatsapp:"https://wa.me/254741209140?text=Hello%20Jazque%20Technologies",x:"https://x.com/jazquetech",tiktok:"https://www.tiktok.com/@jazque_technologies?lang=en-GB"};
+const SOCIAL = { whatsapp: "https://wa.me/254741209140?text=Hello%20Jazque%20Technologies",
+  x: "https://x.com/jazquetech",
+  tiktok: "https://www.tiktok.com/@jazque_technologies?lang=en-GB"};
