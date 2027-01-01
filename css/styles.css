@@ -291,3 +291,17 @@ section.v .sec h1{font-size:clamp(26px,3.4vw,38px);line-height:1.2;margin:0 0 8p
 @media(max-width:700px){.sec:has(#hpc){padding-top:22px;padding-bottom:16px}}
 #hpc .slide .cap>.btn{align-self:flex-start}
 @media(min-width:900px){#hpc .car-track{align-items:flex-start}}
+
+/* Home services v3: two cards span the full section width, no side gaps; compact caption so it still fits one screen */
+@media(min-width:900px){
+#hpc{max-width:none}
+#hpc .slide{box-shadow:0 4px 14px rgba(10,18,64,.08)}
+#hpc .car-track{padding:8px 8px 20px;margin:-8px -8px -12px}
+#hpc .slide .cap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center;padding:14px 20px 16px}
+#hpc .slide .cap>h3,#hpc .slide .cap>p{grid-column:1}
+#hpc .slide .cap>.btn{grid-column:2;grid-row:1/3;align-self:center;margin:0;padding:10px 18px}
+#hpc .slide .cap p{min-height:0}
+#hpc .car-btn{top:calc((100cqw - 24px)*.140625)}
+}
+@media(min-width:900px) and (max-height:700px){.sec:has(#hpc) .hd .sub{display:none}}
+@media(min-width:900px){#hpc .slide .cap p{-webkit-line-clamp:3}}
