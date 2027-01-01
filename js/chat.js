@@ -1,10 +1,14 @@
 // Jazque Assistant: an automated, rule-based chat that runs entirely in the browser (no server, nothing sent or stored).
 (()=>{
+// Safe defaults so the chat still works if an older data.js is on the site.
+const SO=typeof SOCIAL!=="undefined"?SOCIAL:{whatsapp:"https://wa.me/254741209140?text=Hello%20Jazque%20Technologies"};
+const BZ=typeof BUSINESS!=="undefined"?BUSINESS:{email:"jazquetechnologies@gmail.com",phone:"+254 741 209 140",address:""};
+console.info("Jazque chat assistant loaded");
 const ok=u=>/^https:\/\/[^\s"'<>]+$/.test(u||"");
-const wa=ok(SOCIAL.whatsapp)?SOCIAL.whatsapp:"";
-const E=BUSINESS.email,P=BUSINESS.phone;
+const wa=ok(SO.whatsapp)?SO.whatsapp:"";
+const E=BZ.email,P=BZ.phone;
 const a=(h,t,ext)=>`<a href="${h}"${ext?' target="_blank" rel="noopener noreferrer"':""}>${t}</a>`;
-const contact=()=>`You can reach our team here:<br>✉ ${a("mailto:"+E,E,1)}<br>☎ ${a("tel:"+P.replace(/\s/g,""),P,1)}${wa?`<br>💬 ${a(wa,"Chat on WhatsApp",1)}`:""}<br>Or use the ${a("#contact","contact form")}.`;
+const contact=()=>`You can reach our team here:<br>✉ ${a("mailto:"+E,E,1)}<br>☎ ${a("tel:"+P.replace(/\s/g,""),P,1)}${wa?`<br>💬 ${a(wa,"Chat on WhatsApp",1)}`:""}${["tiktok","facebook","x"].filter(k=>ok(SO[k])).map(k=>`<br>${a(SO[k],{tiktok:"TikTok",facebook:"Facebook",x:"X"}[k],1)}`).join("")}<br>Or use the ${a("#contact","contact form")}.`;
 const human=()=>`I'm an automated assistant, so I can't hold a full conversation, but a person from our team will reply once you contact us.<br>${contact()}`;
 const byId=i=>PRODUCTS.find(p=>p.id==i);
 const one=p=>`<strong>${p.n}</strong>: ${p.d}<br>From ${fmt(p.p)} (starting price). ${a("#shop","See it in the shop")}`;
@@ -28,7 +32,7 @@ const INTENTS=[
 {k:["terms","conditions","agreement","contract"],a:()=>`You can read our ${a("#terms","Terms & Conditions")}. A binding agreement exists only once we confirm scope, price and timeline in writing.`},
 {k:["pay","payment","payments","mpesa","m-pesa","invoice","deposit"],a:()=>"We don't take payments on this website. Payment terms are set out in your written quote. Please contact the team to ask how payment works for your project.<br><br>"+contact()},
 {k:["how long","timeline","deadline","duration","turnaround","when will"],a:()=>`Timelines depend on the scope of the project and are confirmed in a written quote. ${a("#contact","Tell us about your project")} for an estimate.`},
-{k:["where","location","address","office","based","visit"],a:()=>(BUSINESS.address?`Our address: ${BUSINESS.address}.<br>`:"")+"For location or visit questions, please contact us first.<br><br>"+contact()},
+{k:["where","location","address","office","based","visit"],a:()=>(BZ.address?`Our address: ${BZ.address}.<br>`:"")+"For location or visit questions, please contact us first.<br><br>"+contact()},
 {k:["hours","open","available","online","24/7","time"],a:()=>`I'm available 24/7, and our team replies to emails and WhatsApp messages as soon as they can.<br>${contact()}`},
 {k:["bot","robot","ai","automated"],a:()=>"Yes, I'm an automated assistant that answers common questions using information from this website. For anything else, our team will help once you contact them."}
 ];
@@ -50,9 +54,9 @@ log.addEventListener("click",e=>{if(e.target.closest('a[href^="#"]')){btn.hidden
 btn.onclick=()=>open(true);box.querySelector(".chat-x").onclick=()=>{btn.hidden=false;open(false)};
 addEventListener("keydown",e=>{if(e.key=="Escape"&&box.classList.contains("open")){btn.hidden=false;open(false)}});
 // social buttons + WhatsApp contact button
-const IC={whatsapp:["WhatsApp",'<path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9c0 3 3 6 6 6l1.5-1.5-2-1-1 .7c-1-.4-2-1.4-2.4-2.4l.7-1-1-2z"/>'],facebook:["Facebook",'<path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>'],instagram:["Instagram",'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>'],x:["X",'<path d="M4 4h4l12 16h-4zM20 4l-6.5 7M4 20l6.5-7"/>']};
+const IC={whatsapp:["WhatsApp",'<path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9c0 3 3 6 6 6l1.5-1.5-2-1-1 .7c-1-.4-2-1.4-2.4-2.4l.7-1-1-2z"/>'],tiktok:["TikTok",'<path d="M14 3v11.5a3.5 3.5 0 11-3.5-3.5M14 3c.3 2.5 2 4.3 5 4.5"/>'],facebook:["Facebook",'<path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>'],x:["X",'<path d="M4 4h4l12 16h-4zM20 4l-6.5 7M4 20l6.5-7"/>']};
 const so=document.getElementById("fsoc");
-if(so)so.innerHTML=Object.entries(IC).filter(([k])=>ok(SOCIAL[k])).map(([k,[l,s]])=>`<a href="${SOCIAL[k]}" target="_blank" rel="noopener noreferrer" aria-label="Jazque Technologies on ${l} (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true">${s}</svg></a>`).join("");
+if(so)so.innerHTML=Object.entries(IC).filter(([k])=>ok(SO[k])).map(([k,[l,s]])=>`<a href="${SO[k]}" target="_blank" rel="noopener noreferrer" aria-label="Jazque Technologies on ${l} (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true">${s}</svg></a>`).join("");
 const wb=document.getElementById("wabox");
 if(wb&&wa)wb.innerHTML=`<a class="btn" href="${wa}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>`;
 })();
