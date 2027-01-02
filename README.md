@@ -27,7 +27,7 @@ Open `js/data.js`:
 - `EMAIL` – the address that receives enquiries and order requests.
 
 ## Images
-Photos load from `assets/images/` first and fall back to Unsplash. Run `bash scripts/download-images.sh` once to save the current stock photos into that folder, then commit them. (The deploy workflow also runs this script, which skips files that already exist, so your own photos are never overwritten.) Replace any file with your own photo (same filename), or point to a new path in `js/data.js`. The hero and "Our approach" photos are set in `index.html`. Images that fail to load are removed and leave a neutral placeholder.
+Photos load from `assets/images/`. Save each picture there with the file name the site expects (for example `service-1.webp`, `work-1.webp`). Keep pictures small: about 1200 px wide and under 100 KB each.
 
 ## Deploy (GitHub Pages)
 1. Push to the `main` branch.
